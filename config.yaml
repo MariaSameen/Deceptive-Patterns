@@ -1,0 +1,35 @@
+classification: 'impacts'    # options: [binary, multiclass, impacts]
+
+# Game and venue information
+game_name: 'reviews_fm23'
+game_venue: 'Playstore'  # options: [Appstore, Playstore]
+
+# Labeled data file path
+# PLEASE PROVIDE THE PRE-PROCESSED LABELLED DATA PATH FOR MULTI-LABEL AND MULTI-IMPACTS CLASSIFICATION HERE
+
+data_file_binary: '../data/Reviews_rawdata/CSV_Labelled_Combined_reviews_500_BinaryClassification_Final.csv'  # for binary
+data_file_multiclass: '../data/Reviews_rawdata/multi-class-binary.csv'  # for multiclass
+data_file_impacts: '../data/Reviews_rawdata/binary-impacts.csv'  # for impacts
+
+# Unlabeled data file path
+unlabeled_data_file_binary: '../data/Reviews_rawdata/{game_venue}/{game_name}.csv'  # For binary
+unlabeled_data_file_mullticlass: '../binary_cls/data/{game_venue}/{game_name}.csv'  # For multiclass
+unlabeled_data_file_impacts: '../multiclass_cls/data/{game_venue}/{game_name}.csv'  # For impacts
+
+# Data split ratio for testing
+split_ratio: 0.2  # 20%
+
+# Batch processing settings
+batch_size: 16
+
+# Hyperparameter grid for model tuning (only for binary classification)
+param_grid:
+  kernel: ['knn', 'rbf']  # Kernel types for the model
+  gamma: [10, 20, 30]  # Gamma values for RBF kernel
+  n_neighbors: [5, 10, 20]  # Number of neighbors for KNN
+  max_iter: [1000, 3000, 5000]  # Maximum iterations for label propagation
+  tol: [0.0001, 0.001, 0.01]  # Tolerance for convergence
+
+# Output File paths
+file_path: 'data/{classification}/{game_venue}/{game_name}.csv'
+txt_file_name: 'data/{classification}/{game_venue}/{game_name}.txt'

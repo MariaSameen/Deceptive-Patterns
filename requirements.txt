@@ -1,0 +1,8 @@
+imbalanced_learn==0.12.4
+numpy==1.24.4
+pandas==2.2.3
+PyYAML==6.0.2
+scikit_learn==1.6.1
+torch==2.5.0+cu121
+tqdm==4.66.5
+transformers==4.45.2
